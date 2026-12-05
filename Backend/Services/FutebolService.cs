@@ -31,4 +31,37 @@ public class FutebolService
 
         return resultado;
     }
+
+    public async Task<JsonElement> ConsultarConfrontosAsync()
+    {
+        int leagueId = _configuration.GetValue<int>("ApiFootball:LeagueId");
+        int season = _configuration.GetValue<int>("ApiFootball:Season");
+
+        string endpoint = $"fixtures?league={leagueId}&season={season}";
+
+        HttpResponseMessage response = await _httpClient.GetAsync(endpoint);
+
+        response.EnsureSuccessStatusCode();
+
+        JsonElement resultado = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        return resultado;
+    }
+
+    public async Task<JsonElement> ConsultarConfrontosPorEquipaAsync(int equipaId)
+    {
+        int leagueId = _configuration.GetValue<int>("ApiFootball:LeagueId");
+        int season = _configuration.GetValue<int>("ApiFootball:Season");
+
+        string endpoint = $"fixtures?league={leagueId}&season={season}&team={equipaId}";
+
+        HttpResponseMessage response = await _httpClient.GetAsync(endpoint);
+
+        response.EnsureSuccessStatusCode();
+
+        JsonElement resultado = await response.Content.ReadFromJsonAsync<JsonElement>();
+
+        return resultado;
+    }
+
 }
