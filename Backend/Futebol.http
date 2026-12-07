@@ -1,0 +1,28 @@
+# Testes manuais dos endpoints internos (VS Code "REST Client" ou Visual Studio).
+@host = http://localhost:5000/api/futebol
+# Opcional: simular outro utilizador
+# X-Utilizador-Id: maria
+
+### 1. Pesquisar equipas (sem "nome" devolve todas)
+GET {{host}}/equipas?nome=benf
+
+### 2a. Seguir
+POST {{host}}/equipas/1001/seguir
+
+### 2b. Deixar de seguir
+DELETE {{host}}/equipas/1001/seguir
+
+### 2c. Equipas seguidas
+GET {{host}}/equipas/seguidas
+
+### 3. Confrontos anteriores e futuros (exige seguir a equipa)
+GET {{host}}/equipas/1001/confrontos
+
+### 4a. Marcar como assistido (use um id de "anteriores")
+POST {{host}}/confrontos/5001/assistido
+
+### 4b. Desmarcar
+DELETE {{host}}/confrontos/5001/assistido
+
+### 5. Histórico
+GET {{host}}/historico

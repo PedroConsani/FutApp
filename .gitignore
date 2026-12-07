@@ -1,0 +1,7 @@
+bin/
+obj/
+dados/
+.vs/
+bin/
+obj/
+*.user

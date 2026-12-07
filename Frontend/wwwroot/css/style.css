@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f6f3; color: #17221b; }
+header { background: #0f5132; color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+header h1 { margin: 0; font-size: 1.2rem; }
+nav { display: flex; gap: 6px; }
+nav button { background: transparent; color: #fff; border: 1px solid #ffffff80; }
+nav button.ativa { background: #fff; color: #0f5132; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+input[type=search] { width: 100%; padding: 10px 12px; border: 1px solid #b9c7be; border-radius: 8px; font: inherit; }
+ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+li { background: #fff; border: 1px solid #dbe4de; border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+li.assistido { border-left: 5px solid #146c43; }
+button { padding: 7px 14px; border: 1px solid #146c43; border-radius: 8px; background: #146c43; color: #fff; font: inherit; cursor: pointer; }
+button.secundario { background: #fff; color: #146c43; }
+small, .vazio { color: #5c6b61; }
+.erro { color: #b02a37; font-weight: 600; }
+.jogo { display: grid; gap: 2px; }
+img.logo { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin-right: 8px; }

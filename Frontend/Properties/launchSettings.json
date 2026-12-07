@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Frontend": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5001",
+      "launchBrowser": true,
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

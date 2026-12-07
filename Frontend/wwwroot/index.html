@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Primeira Liga — teste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>⚽ Primeira Liga</h1>
+        <nav>
+            <button data-aba="equipas" class="ativa">Equipas</button>
+            <button data-aba="seguidas">Seguidas</button>
+            <button data-aba="historico">Histórico</button>
+        </nav>
+    </header>
+    <main>
+        <p id="mensagem" role="status"></p>
+
+        <section id="aba-equipas">
+            <input id="pesquisaEquipa" type="search" placeholder="Pesquisar equipa..." aria-label="Pesquisar equipa">
+            <ul id="listaEquipas"></ul>
+        </section>
+
+        <section id="aba-seguidas" hidden>
+            <ul id="listaSeguidas"></ul>
+            <div id="confrontos"></div>
+        </section>
+
+        <section id="aba-historico" hidden>
+            <ul id="listaHistorico"></ul>
+        </section>
+    </main>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

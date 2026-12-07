@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>futebolapp-dev</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- O ficheiro de dados não pode fazer o "dotnet watch" reiniciar a aplicação a cada gravação. -->
+    <Content Remove="dados/**" />
+    <None Remove="dados/**" />
+  </ItemGroup>
+</Project>
