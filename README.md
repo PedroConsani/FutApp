@@ -1,6 +1,6 @@
 # MeuProjeto — Backend + Frontend
 
-Dois projetos ASP.NET Core 8 independentes, sem pacotes NuGet extra. Consome a [API-FOOTBALL](https://www.api-football.com/documentation-v3).
+Dois projetos ASP.NET Core 11 independentes, sem pacotes NuGet extra. Consome a [API-FOOTBALL](https://www.api-football.com/documentation-v3).
 
 ## Executar (dois terminais)
 ```
