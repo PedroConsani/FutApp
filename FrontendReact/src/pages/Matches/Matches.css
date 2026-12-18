@@ -1,0 +1,544 @@
+.matches-page {
+  min-height: 100vh;
+  background: #f5f6f5;
+  padding: 65px 24px 100px;
+}
+
+.matches-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.matches-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 55px;
+}
+
+.matches-eyebrow,
+.matches-section-label {
+  display: block;
+  color: #20865a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 12px;
+}
+
+.matches-header h1 {
+  font-size: clamp(42px, 6vw, 64px);
+  letter-spacing: -3px;
+  color: #111614;
+  line-height: 1;
+  margin: 0;
+}
+
+.matches-header h1 span {
+  color: #20865a;
+}
+
+.matches-header p {
+  color: #777e79;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+.matches-live-summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  border: 1px solid #e7eae8;
+  border-radius: 12px;
+  padding: 17px 20px;
+}
+
+.matches-live-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.matches-live-summary strong {
+  font-size: 13px;
+  color: #111614;
+}
+
+.matches-live-summary span:not(.live-dot) {
+  font-size: 11px;
+  color: #858b87;
+}
+
+.matches-live-summary svg {
+  color: #20865a;
+  margin-left: 12px;
+}
+
+/* LIVE DOT */
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  background: #e5484d;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+/* DATE SECTION */
+
+.matches-date-section {
+  background: white;
+  border: 1px solid #e7eae8;
+  border-radius: 14px;
+  padding: 27px;
+  margin-bottom: 22px;
+}
+
+.matches-date-top,
+.matches-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.matches-date-top h2,
+.matches-results-heading h2 {
+  font-size: 23px;
+  color: #111614;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+
+.date-navigation {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.date-navigation button {
+  height: 38px;
+  min-width: 38px;
+  border: 1px solid #e7eae8;
+  border-radius: 8px;
+  background: white;
+  color: #292e32;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.date-navigation button:hover {
+  border-color: #20865a;
+  color: #20865a;
+}
+
+.date-navigation .calendar-button {
+  padding: 0 13px;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hidden-date-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.date-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 27px;
+}
+
+.date-tabs button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid #e7eae8;
+  background: white;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.date-tabs button span {
+  color: #292e32;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.date-tabs button small {
+  color: #929994;
+  font-size: 11px;
+}
+
+.date-tabs button.selected {
+  background: #e8f3ec;
+  border-color: #20865a;
+}
+
+.date-tabs button.selected span {
+  color: #20865a;
+}
+
+/* FILTERS */
+
+.matches-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 45px;
+}
+
+.match-filters {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  background: white;
+  border: 1px solid #e7eae8;
+  border-radius: 9px;
+}
+
+.match-filters button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #737a75;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.match-filters button.active {
+  background: #111614;
+  color: white;
+}
+
+.filter-live-count {
+  background: #e5484d;
+  color: white;
+  border-radius: 20px;
+  padding: 2px 6px;
+  margin-left: 5px;
+  font-size: 9px;
+}
+
+.matches-dropdowns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777e79;
+}
+
+.matches-dropdowns select {
+  border: 1px solid #e7eae8;
+  background: white;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 11px;
+  color: #292e32;
+  outline: none;
+  cursor: pointer;
+  max-width: 180px;
+}
+
+/* RESULTS */
+
+.matches-results-heading {
+  margin-bottom: 20px;
+}
+
+.matches-total {
+  color: #858b87;
+  font-size: 12px;
+}
+
+.matches-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.competition-group {
+  background: white;
+  border: 1px solid #e7eae8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.competition-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 21px;
+  border-bottom: 1px solid #e7eae8;
+  background: #fbfcfb;
+}
+
+.competition-group-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.competition-group-info img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+.competition-group-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.competition-group-info strong {
+  font-size: 13px;
+  color: #111614;
+}
+
+.competition-group-info span {
+  font-size: 10px;
+  color: #929994;
+}
+
+.competition-group-header > span {
+  font-size: 10px;
+  color: #929994;
+}
+
+/* MATCH CARDS */
+
+.competition-group-matches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 15px;
+}
+
+.match-card {
+  padding: 17px;
+  border: 1px solid #edf0ed;
+  border-radius: 9px;
+  transition: 0.2s;
+}
+
+.match-card:hover {
+  border-color: #b7d8c4;
+  transform: translateY(-2px);
+}
+
+.match-card-status {
+  margin-bottom: 16px;
+}
+
+.match-status {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.match-status.live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e5484d;
+}
+
+.match-status.finished {
+  color: #929994;
+}
+
+.match-status.upcoming {
+  color: #20865a;
+}
+
+.match-status.postponed {
+  color: #c58a27;
+}
+
+.match-card-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.match-card-team {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.match-team-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.match-team-info img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.match-team-info span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #292e32;
+}
+
+.match-card-team strong {
+  font-size: 15px;
+  color: #111614;
+}
+
+.match-card-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #edf0ed;
+  padding-top: 12px;
+  margin-top: 16px;
+  font-size: 10px;
+  color: #929994;
+}
+
+/* EMPTY STATE */
+
+.matches-empty {
+  background: white;
+  border: 1px solid #e7eae8;
+  border-radius: 12px;
+  padding: 65px 20px;
+  text-align: center;
+  color: #929994;
+}
+
+.matches-empty svg {
+  color: #20865a;
+  margin-bottom: 15px;
+}
+
+.matches-empty h3 {
+  color: #111614;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.matches-empty p {
+  font-size: 12px;
+}
+
+.matches-empty button {
+  margin-top: 18px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #20865a;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .matches-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .matches-dropdowns {
+    width: 100%;
+  }
+
+  .matches-dropdowns select {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .matches-page {
+    padding: 40px 15px 70px;
+  }
+
+  .matches-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 35px;
+  }
+
+  .matches-date-section {
+    padding: 19px;
+  }
+
+  .matches-date-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .date-tabs {
+    gap: 6px;
+  }
+
+  .date-tabs button {
+    padding: 11px 8px;
+  }
+
+  .date-tabs button span {
+    font-size: 11px;
+  }
+
+  .date-navigation {
+    width: 100%;
+  }
+
+  .match-filters {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .match-filters button {
+    white-space: nowrap;
+  }
+
+  .competition-group-matches {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .matches-dropdowns {
+    flex-wrap: wrap;
+  }
+
+  .matches-dropdowns select {
+    min-width: 0;
+  }
+}

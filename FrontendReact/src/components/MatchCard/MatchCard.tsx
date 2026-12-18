@@ -5,42 +5,49 @@ interface MatchCardProps {
 }
 
 function MatchCard({ match }: MatchCardProps) {
-  const isLive = match.status === 'LIVE';
+  const isLive = match.status === 'LIVE' || match.status === 'HT';
   const isFinished = match.status === 'FT';
 
   return (
     <article className="match-card">
-      <div className="match-card-header">
-        <span className="match-date">{match.date}</span>
-
+      <div className="match-card-status">
         {isLive ? (
-          <span className="match-status live">● LIVE {match.minute}'</span>
+          <span className="match-status live">
+            <span className="live-dot" />
+            {match.status === 'HT' ? 'HALF TIME' : `LIVE ${match.minute ?? ''}'`}
+          </span>
         ) : isFinished ? (
-          <span className="match-status finished">TERMINADO</span>
+          <span className="match-status finished">FINISHED</span>
+        ) : match.status === 'POSTPONED' ? (
+          <span className="match-status postponed">POSTPONED</span>
         ) : (
           <span className="match-status upcoming">{match.time}</span>
         )}
       </div>
 
-      <div className="match-teams">
-        <div className="match-team">
-          <span className="team-name">{match.homeTeam}</span>
-          <span className="team-score">
-            {match.homeScore ?? '-'}
-          </span>
+      <div className="match-card-teams">
+        <div className="match-card-team">
+          <div className="match-team-info">
+            <img src={match.homeTeamLogo} alt="" />
+            <span>{match.homeTeam}</span>
+          </div>
+
+          <strong>{match.homeScore ?? '-'}</strong>
         </div>
 
-        <div className="match-team">
-          <span className="team-name">{match.awayTeam}</span>
-          <span className="team-score">
-            {match.awayScore ?? '-'}
-          </span>
+        <div className="match-card-team">
+          <div className="match-team-info">
+            <img src={match.awayTeamLogo} alt="" />
+            <span>{match.awayTeam}</span>
+          </div>
+
+          <strong>{match.awayScore ?? '-'}</strong>
         </div>
       </div>
 
       <div className="match-card-footer">
-        <span>Football</span>
-        <span>Ver detalhes →</span>
+        <span>{match.competition}</span>
+        <span>{match.country}</span>
       </div>
     </article>
   );

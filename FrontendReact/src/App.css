@@ -871,3 +871,362 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* =================================
+   HERO — LIVE MATCH EXPERIENCE
+================================= */
+
+.hero-visual {
+  position: relative;
+  min-height: 390px;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(32, 134, 90, 0.55),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(255, 255, 255, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(145deg, #172b24, #080d0b 75%);
+
+  box-shadow: 0 20px 50px rgba(17, 22, 20, 0.15);
+}
+
+/* Luzes e ambiente do estádio */
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 5%,
+      rgba(255, 255, 255, 0.25),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(255, 255, 255, 0.2),
+      transparent 25%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 30%,
+      rgba(0, 0, 0, 0.65)
+    );
+}
+
+/* Elementos decorativos */
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: -120px;
+  top: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-visual-top,
+.hero-visual-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hero-number {
+  display: block;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.hero-visual-top p {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: 0.7;
+}
+
+.hero-visual-tag {
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* Cartão do jogo */
+
+.hero-live-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+
+  background: rgba(13, 19, 16, 0.83);
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero-live-header,
+.hero-live-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ff6268;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero-live-indicator::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5484d;
+  box-shadow: 0 0 10px rgba(229, 72, 77, 0.8);
+  animation: livePulse 1.5s infinite;
+}
+
+.hero-live-minute {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+}
+
+/* Equipas e resultado */
+
+.hero-match-content {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 0;
+}
+
+.hero-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-team-crest {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.benfica-crest {
+  background: #c62838;
+}
+
+.porto-crest {
+  background: #1767a5;
+}
+
+.hero-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.hero-score-separator {
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 400;
+}
+
+.hero-live-footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+/* Rodapé do painel */
+
+.hero-visual-bottom {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* Animação LIVE */
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .hero-visual {
+    min-height: 340px;
+    padding: 20px;
+  }
+
+  .hero-live-card {
+    padding: 17px;
+  }
+
+  .hero-number {
+    font-size: 52px;
+  }
+
+  .hero-score {
+    font-size: 34px;
+    gap: 8px;
+  }
+
+  .hero-team-crest {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-live-indicator::before {
+    animation: none;
+  }
+}
+
+
+
+/* =================================
+   HERO — CORREÇÕES DE DIMENSÕES
+================================= */
+
+/* Neutralizar estilos antigos */
+.hero-visual span {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  opacity: 1;
+}
+
+/* Cabeçalho */
+.hero-visual-top {
+  align-items: flex-start;
+}
+
+.hero-number {
+  font-size: 64px !important;
+  font-weight: 800 !important;
+  letter-spacing: -4px !important;
+}
+
+.hero-visual-tag {
+  font-size: 9px !important;
+  white-space: nowrap;
+}
+
+/* Texto LIVE */
+.hero-live-indicator {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+
+.hero-live-minute {
+  font-size: 11px !important;
+}
+
+/* Equipas */
+.hero-team span {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+}
+
+/* Resultado */
+.hero-score span {
+  font-size: 42px !important;
+  font-weight: 800 !important;
+}
+
+.hero-score .hero-score-separator {
+  font-weight: 400 !important;
+}
+
+/* Rodapé do cartão */
+.hero-live-footer span {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.3px !important;
+}
+
+/* Rodapé do painel */
+.hero-visual-bottom span {
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.5px !important;
+}
+
+/* Cartão */
+.hero-live-card {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.hero-match-content {
+  min-width: 0;
+}
+
+/* Evitar problemas em ecrãs pequenos */
+@media (max-width: 600px) {
+  .hero-score span {
+    font-size: 34px !important;
+  }
+}

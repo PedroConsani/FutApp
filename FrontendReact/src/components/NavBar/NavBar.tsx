@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { NavLink } from 'react-router-dom';
+
 import {
   Search,
   Bell,
@@ -6,25 +8,25 @@ import {
   X,
   UserRound,
 } from 'lucide-react';
+
 import logo from '../../assets/logotipo.png';
 import './Navbar.css';
 
 function Navbar() {
-
   const [scrolled, setScrolled] = useState(false);
-
-useEffect(() => {
-  const handleScroll = () => {
-    setScrolled(window.scrollY > 20);
-  };
-
-  window.addEventListener('scroll', handleScroll);
-
-  return () => {
-    window.removeEventListener('scroll', handleScroll);
-  };
-}, []);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -33,17 +35,17 @@ useEffect(() => {
       <div className="navbar-container">
 
         {/* LOGOTIPO */}
-        <a href="/" className="navbar-logo" onClick={closeMenu}>
+        <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
           <img src={logo} alt="MyFootyTracker" />
-        </a>
+        </NavLink>
 
         {/* NAVEGAÇÃO DESKTOP */}
         <nav className="navbar-links">
-          <a href="/" className="active">Home</a>
-          <a href="/jogos">Matches</a>
-          <a href="/equipas">Teams</a>
-          <a href="/jogadores">Players</a>
-          <a href="/competicoes">Competitions</a>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/matches">Matches</NavLink>
+          <NavLink to="/teams">Teams</NavLink>
+          <NavLink to="/players">Players</NavLink>
+          <NavLink to="/competitions">Competitions</NavLink>
         </nav>
 
         {/* AÇÕES */}
@@ -75,11 +77,11 @@ useEffect(() => {
       {/* MENU MOBILE */}
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
         <nav>
-          <a href="/" onClick={closeMenu}>Home</a>
-          <a href="/jogos" onClick={closeMenu}>Matches</a>
-          <a href="/equipas" onClick={closeMenu}>Teams</a>
-          <a href="/jogadores" onClick={closeMenu}>Players</a>
-          <a href="/competicoes" onClick={closeMenu}>Competitions</a>
+          <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/matches" onClick={closeMenu}>Matches</NavLink>
+          <NavLink to="/teams" onClick={closeMenu}>Teams</NavLink>
+          <NavLink to="/players" onClick={closeMenu}>Players</NavLink>
+          <NavLink to="/competitions" onClick={closeMenu}>Competitions</NavLink>
         </nav>
       </div>
     </header>

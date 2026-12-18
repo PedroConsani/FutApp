@@ -103,25 +103,67 @@ function Home() {
           </motion.button>
         </motion.div>
 
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.94, x: 30 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        >
-          <motion.span
-            animate={{ y: [0, -8, 0] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            01
-          </motion.span>
+<motion.div
+  className="hero-visual"
+  initial={{ opacity: 0, scale: 0.94, x: 30 }}
+  animate={{ opacity: 1, scale: 1, x: 0 }}
+  transition={{ duration: 0.8, delay: 0.3 }}
+>
+  {/* Informação superior */}
+  <div className="hero-visual-top">
+    <div>
+      <span className="hero-number">01</span>
+      <p>LIVE THE GAME</p>
+    </div>
 
-          <p>LIVE THE GAME</p>
-        </motion.div>
+    <span className="hero-visual-tag">MYFOOTYTRACKER</span>
+  </div>
+
+  {/* Cartão do jogo */}
+  <motion.div
+    className="hero-live-card"
+    initial={{ opacity: 0, y: 25 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.7, delay: 0.8 }}
+  >
+    <div className="hero-live-header">
+      <span className="hero-live-indicator">LIVE</span>
+      <span className="hero-live-minute">67'</span>
+    </div>
+
+    <div className="hero-match-content">
+      {/* Benfica */}
+      <div className="hero-team">
+        <div className="hero-team-crest benfica-crest">SLB</div>
+        <span>Benfica</span>
+      </div>
+
+      {/* Resultado */}
+      <div className="hero-score">
+        <span>2</span>
+        <span className="hero-score-separator">:</span>
+        <span>1</span>
+      </div>
+
+      {/* Porto */}
+      <div className="hero-team">
+        <div className="hero-team-crest porto-crest">FCP</div>
+        <span>Porto</span>
+      </div>
+    </div>
+
+    <div className="hero-live-footer">
+      <span>LIGA PORTUGAL</span>
+      <span>LIVE MATCH CENTER</span>
+    </div>
+  </motion.div>
+
+  {/* Informação inferior */}
+  <div className="hero-visual-bottom">
+    <span>FOOTBALL. CONNECTED.</span>
+    <span>01 / 10</span>
+  </div>
+</motion.div>
 
       </section>
 
