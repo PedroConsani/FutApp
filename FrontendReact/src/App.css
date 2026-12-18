@@ -272,3 +272,602 @@
     min-height: 120px;
   }
 }
+
+
+/* ==============================
+   MATCHES SECTION
+================================= */
+
+.matches-section {
+  background: var(--color-background);
+  padding-top: 70px;
+  padding-bottom: 80px;
+}
+
+.view-all {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.match-card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.match-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.match-card-header,
+.match-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.match-date {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.match-status {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.match-status.live {
+  color: var(--color-live);
+}
+
+.match-status.finished {
+  color: var(--color-text-secondary);
+}
+
+.match-status.upcoming {
+  color: var(--color-primary);
+}
+
+.match-teams {
+  margin: 25px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.match-team {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.team-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.team-score {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.match-card-footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 15px;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .matches-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .matches-section {
+    padding-top: 45px;
+    padding-bottom: 50px;
+  }
+
+  .matches-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .match-card {
+    padding: 17px;
+  }
+
+  .view-all {
+    font-size: 11px;
+  }
+}
+
+/* ==============================
+   COMPETITIONS
+================================= */
+
+.competitions-section {
+  background: #ffffff;
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.competitions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.competition-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  transition: all 0.2s ease;
+}
+
+.competition-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.competition-logo {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F9F8;
+  border-radius: 8px;
+  padding: 7px;
+}
+
+.competition-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.competition-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.competition-info h3 {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.competition-info span {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.competition-arrow {
+  color: var(--color-text-secondary);
+  font-size: 17px;
+  transition: color 0.2s;
+}
+
+.competition-card:hover .competition-arrow {
+  color: var(--color-primary);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .competitions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .competitions-section {
+    padding-top: 50px;
+    padding-bottom: 55px;
+  }
+
+  .competitions-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .competition-card {
+    padding: 14px;
+  }
+
+  .competition-logo {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ==============================
+   STANDINGS
+================================= */
+
+.standings-section {
+  background: var(--color-background);
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.standings-card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.standings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.standings-header h2 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.standings-filter {
+  border: 1px solid var(--color-border);
+  background: white;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.standings-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.standings-table th {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.standings-table td {
+  padding: 15px 10px;
+  font-size: 12px;
+  border-bottom: 1px solid #F0F1F0;
+}
+
+.standings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.standing-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.standing-team img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.standing-team span {
+  font-weight: 600;
+}
+
+.standing-points {
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.standings-footer {
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 15px;
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .standings-section {
+    padding-top: 45px;
+    padding-bottom: 55px;
+  }
+
+  .standings-card {
+    padding: 15px 10px;
+  }
+
+  .standings-table th,
+  .standings-table td {
+    padding: 12px 7px;
+    font-size: 10px;
+  }
+
+  .standing-team {
+    gap: 6px;
+  }
+
+  .standing-team img {
+    width: 19px;
+    height: 19px;
+  }
+
+  .standings-header h2 {
+    font-size: 18px;
+  }
+}
+
+/* ==============================
+   FEATURED PLAYERS
+================================= */
+
+.players-section {
+  background: #ffffff;
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.player-card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.player-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.player-image {
+  position: relative;
+  height: 260px;
+  background: #F0F2F0;
+  overflow: hidden;
+}
+
+.player-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.35s ease;
+}
+
+.player-card:hover .player-image img {
+  transform: scale(1.05);
+}
+
+.player-number {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  padding: 8px 11px;
+  border-radius: 5px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.player-info {
+  padding: 18px;
+}
+
+.player-position {
+  display: block;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.player-info h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.player-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .players-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-image {
+    height: 280px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .players-section {
+    padding: 50px 20px;
+  }
+
+  .players-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .player-image {
+    height: 190px;
+  }
+
+  .player-info {
+    padding: 12px;
+  }
+
+  .player-info h3 {
+    font-size: 13px;
+  }
+
+  .player-details {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-image {
+    height: 280px;
+  }
+}
+
+
+/* =================================
+   HERO — PREMIUM ANIMATIONS
+================================= */
+
+.hero {
+  position: relative;
+}
+
+.hero-content h1 {
+  animation: heroTitleReveal 0.9s ease both;
+}
+
+.hero-visual {
+  isolation: isolate;
+}
+
+.hero-visual::before,
+.hero-visual::after {
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.hero-visual:hover::before {
+  transform: scale(1.08) rotate(8deg);
+}
+
+.hero-visual:hover::after {
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.hero-visual::before {
+  animation: circleFloat 9s ease-in-out infinite;
+}
+
+.hero-visual::after {
+  animation: circleFloat 7s ease-in-out infinite reverse;
+}
+
+@keyframes heroTitleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes circleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+/* =================================
+   SECTION TRANSITIONS
+================================= */
+
+.section-heading h2 {
+  transition: letter-spacing 0.3s ease;
+}
+
+.section-heading:hover h2 {
+  letter-spacing: -0.5px;
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
