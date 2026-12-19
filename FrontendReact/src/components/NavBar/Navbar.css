@@ -40,6 +40,37 @@
   object-position: center 62%;
 }
 
+.navbar-search-panel {
+  position: absolute;
+  top: 76px;
+  right: 5%;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, 90vw);
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 30px rgba(10, 30, 22, .16);
+}
+
+.navbar-search-panel input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+
+.navbar-search-panel button {
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  background: #0b3327;
+  color: #fff;
+  cursor: pointer;
+}
+
 /* NAVEGAÇÃO */
 
 .navbar-links {
@@ -98,6 +129,16 @@
   height: 36px;
   border: 1px solid var(--color-border) !important;
   border-radius: 50%;
+}
+
+.navbar-favorites {
+  display: flex;
+  align-items: center;
+  color: var(--color-text);
+}
+
+.navbar-favorites.active {
+  color: #e8ad18;
 }
 
 /* BOTÃO MENU MOBILE */

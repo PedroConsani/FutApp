@@ -1,15 +1,25 @@
 import type { Match } from '../../types/match';
+import { useNavigate } from 'react-router-dom';
 
 interface MatchCardProps {
   match: Match;
 }
 
 function MatchCard({ match }: MatchCardProps) {
+  const navigate = useNavigate();
   const isLive = match.status === 'LIVE' || match.status === 'HT';
   const isFinished = match.status === 'FT';
 
   return (
-    <article className="match-card">
+    <article
+      className="match-card"
+      onClick={() => navigate(`/matches/${match.id}`)}
+      role="link"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') navigate(`/matches/${match.id}`);
+      }}
+    >
       <div className="match-card-status">
         {isLive ? (
           <span className="match-status live">

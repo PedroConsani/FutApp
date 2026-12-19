@@ -18,12 +18,25 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 55px;
+  padding: 70px 48px 55px;
+  color: #f1f5f2;
+  background-color: #0a3326;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.07'/></svg>"),
+    radial-gradient(120% 90% at 30% 40%, transparent 40%, rgba(3,14,10,.65)),
+    linear-gradient(90deg,#0a3326 50%,#0d4130 50%);
+  background-size:160px 160px,100% 100%,180px 100%;
 }
+
+.teams-header h1,
+.teams-header p { color:#f1f5f2; }
+
+.teams-header h1 span { color:#ffd23f; }
 
 .teams-eyebrow,
 .teams-section-label {
   display: block;
-  color: #20865a;
+  color: #ffd23f;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -33,17 +46,17 @@
 .teams-header h1 {
   font-size: clamp(42px, 6vw, 64px);
   letter-spacing: -3px;
-  color: #111614;
+  color: #f1f5f2;
   line-height: 1;
   margin: 0;
 }
 
 .teams-header h1 span {
-  color: #20865a;
+  color: #ffd23f;
 }
 
 .teams-header p {
-  color: #777e79;
+  color: rgba(241,245,242,.78);
   font-size: 15px;
   margin-top: 15px;
 }
@@ -183,6 +196,11 @@
   transition: 0.25s;
 }
 
+.teams-grid .team-card {
+  border: 1px solid #e7eae8;
+  box-shadow: none;
+}
+
 .team-card:hover {
   border-color: #b7d8c4;
   transform: translateY(-4px);
@@ -215,18 +233,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 12px 0;
+  margin: 12px 24px;
 }
 
 .team-card-logo img {
+  display: block;
   width: 76px;
   height: 76px;
   object-fit: contain;
-  transition: transform 0.25s;
-}
-
-.team-card:hover .team-card-logo img {
-  transform: scale(1.08);
 }
 
 .team-card-info {
@@ -238,6 +252,20 @@
   color: #111614;
   font-size: 15px;
   font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.team-name-with-favorite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.team-name-with-favorite .favorite-button {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
   margin-bottom: 7px;
 }
 

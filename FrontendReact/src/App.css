@@ -124,7 +124,8 @@
 .home .hero {
   min-height: 640px;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr;
+  justify-items: start;
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
   padding-top: 80px;
@@ -224,6 +225,17 @@
   animation:
     fadeUp 0.9s 0.6s var(--ease-out) both,
     yellowPulse 2.8s 1.8s ease-out infinite;
+}
+
+.player-card .player-image {
+  position: relative;
+}
+
+.player-card .player-image > .favorite-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
 }
 
 /* Brilho que atravessa o botão */
@@ -719,6 +731,10 @@
   animation: marquee 45s linear infinite;
 }
 
+.home .competitions-section::before {
+  display: none;
+}
+
 .competitions-section .section-label,
 .players-section .section-label {
   color: rgba(241, 245, 242, 0.7);
@@ -845,6 +861,7 @@
 
 .standings-section {
   background: var(--chalk);
+  cursor: pointer;
 }
 
 .standings-card {
@@ -1009,29 +1026,34 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #0d3022;
+  display: grid;
+  place-items: center;
+  background: #edf5f1;
+}
+
+.player-image::before {
+  content: "PLAYER";
+  color: #20865a;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 900;
+  letter-spacing: .08em;
 }
 
 .player-image::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(6, 35, 26, 0.9));
+  background: linear-gradient(180deg, transparent 55%, rgba(6, 35, 26, 0.9));
   pointer-events: none;
 }
 
 .player-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: grayscale(0.9) contrast(1.05);
-  transition: filter 0.7s, transform 0.9s var(--ease-out);
+  display: none;
 }
 
 .player-card:hover .player-image img {
-  filter: grayscale(0) contrast(1);
-  transform: scale(1.09);
+  display: none;
 }
 
 .player-number {

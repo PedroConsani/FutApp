@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Search, Shield, SlidersHorizontal, X } from 'lucide-react';
 
@@ -8,9 +9,14 @@ import { teams } from '../../data/teams';
 import './Teams.css';
 
 function Teams() {
-  const [search, setSearch] = useState('');
+  const [params] = useSearchParams();
+  const [search, setSearch] = useState(params.get('q') ?? '');
   const [selectedCountry, setSelectedCountry] = useState('All countries');
   const [selectedCompetition, setSelectedCompetition] = useState('All competitions');
+
+  useEffect(() => {
+    setSearch(params.get('q') ?? '');
+  }, [params]);
 
   const countries = [...new Set(teams.map((team) => team.country))];
   const competitions = [...new Set(teams.map((team) => team.competition))];

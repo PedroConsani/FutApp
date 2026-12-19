@@ -1,4 +1,5 @@
 import type { Player } from '../../types/player';
+import FavoriteButton from '../FavoriteButton/FavoriteButton';
 
 interface PlayerCardProps {
   player: Player;
@@ -8,12 +9,7 @@ function PlayerCard({ player }: PlayerCardProps) {
   return (
     <article className="player-card">
       <div className="player-image">
-        <img
-          src={player.photo}
-          alt={player.name}
-          loading="lazy"
-        />
-
+        <FavoriteButton kind="player" id={player.id} label={player.name} />
         <span className="player-number">
           {String(player.number).padStart(2, '0')}
         </span>

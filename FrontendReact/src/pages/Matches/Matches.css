@@ -437,6 +437,45 @@
   color: #929994;
 }
 
+.followed-history {
+  margin-top: 55px;
+}
+
+.followed-history-list {
+  background: #fff;
+  border: 1px solid #e3e7e4;
+}
+
+.followed-history-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 1fr 90px;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.followed-history-row:last-child {
+  border-bottom: 0;
+}
+
+.followed-history-row span {
+  text-align: center;
+  font-weight: 800;
+}
+
+.followed-history-row small {
+  color: #7b8580;
+  text-align: right;
+}
+
+.followed-history-empty {
+  background: #fff;
+  border: 1px solid #e3e7e4;
+  padding: 25px;
+  color: #7b8580;
+}
+
 .matches-empty svg {
   color: #20865a;
   margin-bottom: 15px;

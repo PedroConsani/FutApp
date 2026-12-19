@@ -10,7 +10,7 @@ import {
 
 import MatchCard from '../../components/MatchCard/MatchCard';
 import { matches } from '../../data/matches';
-import type { MatchStatus } from '../../types/match';
+import { teams } from '../../data/teams';
 
 import './Matches.css';
 
@@ -61,6 +61,21 @@ function Matches() {
   const liveCount = matches.filter(
     (match) => match.status === 'LIVE' || match.status === 'HT',
   ).length;
+
+  const favoriteTeamIds = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('myfooty-team-favorites') ?? '[]') as number[];
+    } catch {
+      return [];
+    }
+  })();
+  const favoriteTeamNames = teams
+    .filter((team) => favoriteTeamIds.includes(team.id))
+    .map((team) => team.name);
+  const followedHistory = matches.filter(
+    (match) => match.status === 'FT' &&
+      favoriteTeamNames.some((name) => match.homeTeam.includes(name) || match.awayTeam.includes(name)),
+  );
 
   const changeDate = (days: number) => {
     const date = new Date(`${selectedDate}T12:00:00`);
@@ -281,6 +296,29 @@ function Matches() {
                 Clear filters
               </button>
             </div>
+          )}
+        </section>
+
+        <section className="followed-history">
+          <div className="matches-results-heading">
+            <div>
+              <span className="matches-section-label">FOLLOWED TEAMS</span>
+              <h2>Match history</h2>
+            </div>
+          </div>
+          {followedHistory.length > 0 ? (
+            <div className="followed-history-list">
+              {followedHistory.map((match) => (
+                <div className="followed-history-row" key={match.id}>
+                  <strong>{match.homeTeam}</strong>
+                  <span>{match.homeScore} - {match.awayScore}</span>
+                  <strong>{match.awayTeam}</strong>
+                  <small>{match.date}</small>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="followed-history-empty">No followed-team match history yet.</p>
           )}
         </section>
 

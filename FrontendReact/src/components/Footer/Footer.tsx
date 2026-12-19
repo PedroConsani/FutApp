@@ -36,10 +36,10 @@ function Footer() {
         <div className="footer-column">
           <h3>Explore</h3>
           <a href="/">Home</a>
-          <a href="/jogos">Matches</a>
-          <a href="/equipas">Teams</a>
-          <a href="/jogadores">Players</a>
-          <a href="/competicoes">Competitions</a>
+          <a href="/matches">Matches</a>
+          <a href="/teams">Teams</a>
+          <a href="/players">Players</a>
+          <a href="/competitions">Competitions</a>
         </div>
 
         {/* COMPETITIONS */}

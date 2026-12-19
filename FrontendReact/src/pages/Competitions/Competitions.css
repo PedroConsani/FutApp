@@ -1,0 +1,28 @@
+.competitions-page {
+  min-height:100vh;
+  background-color:#0a3326;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.07'/></svg>"),
+    radial-gradient(120% 90% at 30% 40%,transparent 40%,rgba(3,14,10,.65)),
+    linear-gradient(90deg,#0a3326 50%,#0d4130 50%);
+  background-size:160px 160px,100% 100%,180px 100%;
+  padding-bottom:90px;
+  color:#f1f5f2;
+}
+.competitions-page .directory-hero { background:transparent; color:#f1f5f2; border-bottom:0; }
+.competitions-page .directory-hero > span { color:#ffd23f; }
+.competitions-page .directory-hero h1 span { color:#ffd23f; }
+.competitions-page .directory-hero p { color:rgba(241,245,242,.78); }
+.leagues-section { max-width:1180px; margin:0 auto; padding:55px 24px 0; }
+.competitions-page .directory-heading h2 { color:#f1f5f2; }
+.competitions-page .directory-heading span { color:rgba(241,245,242,.72); }
+.leagues-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+.league-card { min-height:150px; display:grid; grid-template-columns:90px 1fr auto; align-items:center; gap:22px; padding:22px; background:#fff; color:#132019; text-decoration:none; border:1px solid #dde3df; }
+.league-card:hover { border-color:#1f8f62; transform:translateY(-2px); }
+.league-code { width:90px; height:90px; display:grid; place-items:center; background:#fff; border:1px solid #dde3df; border-radius:8px; }
+.league-code img { width:68px; height:68px; object-fit:contain; }
+.league-card span { color:#1f8f62; font-size:12px; text-transform:uppercase; }
+.league-card h2 { margin:5px 0 0; text-transform:uppercase; }
+.league-card b { color:#1f8f62; }
+@media (max-width:800px) { .leagues-grid { grid-template-columns:1fr; } }
+@media (max-width:520px) { .league-card { grid-template-columns:70px 1fr; } .league-card b { grid-column:2; } .league-code { width:70px; height:70px; } }

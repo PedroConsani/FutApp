@@ -1,12 +1,16 @@
 import type { Team } from '../../types/teams';
+import FavoriteButton from '../FavoriteButton/FavoriteButton';
+import { useNavigate } from 'react-router-dom';
 
 interface TeamCardProps {
   team: Team;
 }
 
 function TeamCard({ team }: TeamCardProps) {
+  const navigate = useNavigate();
+
   return (
-    <article className="team-card">
+    <article className="team-card" onClick={() => navigate(`/teams/${team.id}`)}>
       <div className="team-card-top">
         <span className="team-country">{team.country}</span>
         <span className="team-card-number">
@@ -19,7 +23,10 @@ function TeamCard({ team }: TeamCardProps) {
       </div>
 
       <div className="team-card-info">
-        <h3>{team.name}</h3>
+        <div className="team-name-with-favorite">
+          <h3>{team.name}</h3>
+          <FavoriteButton kind="team" id={team.id} label={team.name} />
+        </div>
         <span>{team.competition}</span>
       </div>
 

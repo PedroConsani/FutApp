@@ -1,0 +1,16 @@
+.favorites-page { min-height:100vh; background:#f4f6f5; padding-bottom:90px; }
+.favorites-section { max-width:1180px; margin:0 auto; padding:55px 24px 0; }
+.favorites-heading { display:grid; grid-template-columns:28px auto 1fr; align-items:center; gap:10px; margin:45px 0 20px; }
+.favorites-heading:first-child { margin-top:0; }
+.favorites-heading svg { color:#e8ad18; }
+.favorites-heading h2 { margin:0; text-transform:uppercase; }
+.favorites-heading span { justify-self:end; color:#6d7772; }
+.favorites-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.favorite-team, .favorite-player { display:flex; align-items:center; gap:15px; min-height:90px; padding:16px; background:#fff; color:#132019; text-decoration:none; border:1px solid #dde3df; }
+.favorite-team img { width:58px; height:58px; object-fit:contain; }
+.favorite-team div, .favorite-player { flex-direction:column; align-items:flex-start; }
+.favorite-team strong, .favorite-player strong { display:block; }
+.favorite-team small, .favorite-player small { color:#737d78; margin-top:4px; }
+.favorites-empty { background:#fff; border:1px solid #dde3df; padding:25px; color:#737d78; }
+@media (max-width:800px) { .favorites-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:520px) { .favorites-grid { grid-template-columns:1fr; } }
